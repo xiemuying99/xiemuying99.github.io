@@ -1,242 +1,557 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>教学学习小站</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: "Microsoft Yahei", sans-serif;
-        }
-        html {
-            scroll-behavior: smooth;
-        }
-        body {
-            background: linear-gradient(135deg, #74b9ff, #a29bfe);
-            min-height: 100vh;
-            color: #2d3436;
-            line-height: 1.7;
-        }
-        nav {
-            background: rgba(255, 255, 255, 0.25);
-            padding: 1rem 5%;
-            backdrop-filter: blur(8px);
-            position: sticky;
-            top: 0;
-            z-index: 99;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-        }
-        .nav-wrap {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .logo {
-            font-size: 22px;
-            font-weight: bold;
-        }
-        .nav-links a {
-            color: #2d3436;
-            text-decoration: none;
-            margin-left: 24px;
-            transition: all 0.3s;
-        }
-        .nav-links a:hover {
-            color: #6c5ce7;
-            text-decoration: underline;
-        }
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 40px 5%;
-        }
-        .hero {
-            text-align: center;
-            padding: 70px 20px;
-        }
-        .hero h1 {
-            font-size: 40px;
-            margin-bottom: 18px;
-        }
-        .hero p {
-            font-size: 19px;
-            max-width: 750px;
-            margin: 0 auto;
-        }
-        .section-title {
-            font-size: 26px;
-            margin: 50px 0 22px;
-        }
-        .card-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 22px;
-        }
-        .card {
-            background: rgba(255,255,255,0.35);
-            padding: 26px;
-            border-radius: 16px;
-            backdrop-filter: blur(6px);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
-        }
-        .card h3 {
-            margin-bottom: 12px;
-        }
-        .work-card {
-            background: rgba(255,255,255,0.32);
-            padding: 24px;
-            border-radius: 16px;
-            backdrop-filter: blur(6px);
-            transition: 0.3s;
-        }
-        .work-card:hover {
-            transform: translateY(-4px);
-        }
-        .about, .checkin {
-            background: rgba(255,255,255,0.28);
-            padding: 32px;
-            border-radius: 16px;
-            margin-top: 32px;
-        }
-        .tip-box {
-            background: rgba(255, 255, 255, 0.45);
-            padding: 18px;
-            border-left: 5px solid #0984e3;
-            border-radius: 10px;
-            margin: 20px 0;
-        }
-        footer {
-            text-align: center;
-            padding: 24px;
-            margin-top: 50px;
-            font-size: 14px;
-        }
-        .btn {
-            display: inline-block;
-            margin-top:12px;
-            padding: 8px 16px;
-            background: #74b9ff;
-            color: white;
-            text-decoration: none;
-            border-radius: 8px;
-        }
-        .btn:hover {
-            background: #0984e3;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>教学学习小站</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:"Microsoft Yahei","PingFang SC",sans-serif; }
+  html { scroll-behavior:smooth; }
+  body {
+    background: linear-gradient(135deg,#74b9ff,#a29bfe);
+    min-height:100vh; color:#2d3436; line-height:1.7;
+  }
+  nav {
+    background:rgba(255,255,255,.28); padding:14px 5%;
+    backdrop-filter:blur(10px); position:sticky; top:0; z-index:99;
+    box-shadow:0 2px 12px rgba(0,0,0,.08);
+  }
+  .nav-wrap { max-width:1200px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+  .logo { font-size:22px; font-weight:bold; }
+  .nav-links a { color:#2d3436; text-decoration:none; margin-left:22px; transition:.3s; font-size:15px; }
+  .nav-links a:hover { color:#6c5ce7; text-decoration:underline; }
+  .container { max-width:1200px; margin:0 auto; padding:36px 5% 10px; }
+  .hero { text-align:center; padding:56px 16px 30px; }
+  .hero h1 { font-size:40px; margin-bottom:16px; }
+  .hero p { font-size:18px; max-width:760px; margin:0 auto; }
+  .stats { display:flex; justify-content:center; flex-wrap:wrap; gap:16px; margin-top:28px; }
+  .stat { background:rgba(255,255,255,.35); border-radius:14px; padding:16px 26px; min-width:120px; }
+  .stat b { display:block; font-size:26px; color:#6c5ce7; }
+  .stat span { font-size:13.5px; }
+  .section-title { font-size:26px; margin:52px 0 10px; }
+  .section-sub { font-size:15px; color:#4b4b4b; margin-bottom:22px; }
+  .card-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(265px,1fr)); gap:20px; }
+  .card, .work-card {
+    background:rgba(255,255,255,.35); padding:24px; border-radius:16px;
+    backdrop-filter:blur(6px); transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .card:hover, .work-card:hover { transform:translateY(-6px); box-shadow:0 10px 24px rgba(0,0,0,.12); }
+  .card h3, .work-card h3 { margin-bottom:10px; font-size:18px; }
+  .card p, .work-card p { font-size:14.5px; color:#3d3d3d; }
+  .badge {
+    display:inline-block; font-size:12px; padding:2px 9px; border-radius:20px;
+    background:rgba(255,255,255,.6); color:#2d3436; margin:8px 6px 0 0;
+  }
+  .badge.main { background:#6c5ce7; color:#fff; }
+  .btn {
+    display:inline-block; margin-top:14px; padding:7px 16px; background:#74b9ff;
+    color:#fff; text-decoration:none; border-radius:8px; font-size:14px; transition:.3s;
+  }
+  .btn:hover { background:#0984e3; }
+  .tip-box {
+    background:rgba(255,255,255,.48); padding:16px 18px; border-left:5px solid #0984e3;
+    border-radius:10px; margin:20px 0; font-size:15px;
+  }
+  .about, .checkin, .panel { background:rgba(255,255,255,.3); padding:30px; border-radius:16px; margin-top:30px; }
+  .filter-bar { display:flex; flex-wrap:wrap; gap:10px; margin:6px 0 22px; }
+  .filter-bar button {
+    border:none; cursor:pointer; padding:6px 16px; border-radius:20px; font-size:14px;
+    background:rgba(255,255,255,.55); color:#2d3436; transition:.25s;
+  }
+  .filter-bar button.active, .filter-bar button:hover { background:#6c5ce7; color:#fff; }
+  .case-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; }
+  .case-item { background:rgba(255,255,255,.34); border-radius:14px; padding:20px; transition:.3s; }
+  .case-item:hover { transform:translateY(-4px); box-shadow:0 8px 20px rgba(0,0,0,.1); }
+  .case-item h4 { font-size:16.5px; margin-bottom:8px; }
+  .case-item .meta { font-size:13px; color:#5a5a5a; margin-bottom:8px; }
+  .case-item p { font-size:14px; color:#3d3d3d; }
+  .checkin ul { padding-left:22px; }
+  .checkin li { margin:6px 0; font-size:15px; }
+
+  /* 路线图时间轴 */
+  .timeline { position:relative; margin-top:18px; padding-left:28px; }
+  .timeline::before { content:""; position:absolute; left:8px; top:4px; bottom:4px; width:2px; background:rgba(108,92,231,.4); }
+  .tl-item { position:relative; margin-bottom:22px; }
+  .tl-item::before { content:""; position:absolute; left:-25px; top:8px; width:12px; height:12px; border-radius:50%; background:#6c5ce7; }
+  .tl-item h4 { font-size:16px; }
+  .tl-item p { font-size:14px; color:#3d3d3d; }
+
+  /* FAQ 折叠 */
+  .faq-item { background:rgba(255,255,255,.4); border-radius:12px; margin-bottom:12px; overflow:hidden; }
+  .faq-q { cursor:pointer; padding:16px 18px; font-weight:600; font-size:15.5px; display:flex; justify-content:space-between; align-items:center; }
+  .faq-q .arrow { transition:.3s; color:#6c5ce7; }
+  .faq-item.open .arrow { transform:rotate(180deg); }
+  .faq-a { max-height:0; overflow:hidden; transition:max-height .3s ease; font-size:14.5px; color:#3d3d3d; }
+  .faq-a p { padding:0 18px 16px; }
+
+  /* 方法小卡片 */
+  .method-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
+  .method-card { background:rgba(255,255,255,.35); border-radius:14px; padding:22px; }
+  .method-card h4 { font-size:16px; margin-bottom:8px; }
+  .method-card ul { padding-left:18px; font-size:14px; color:#3d3d3d; }
+  .method-card li { margin:5px 0; }
+
+  /* 联系表单 */
+  .contact-form { display:grid; gap:12px; max-width:560px; margin-top:16px; }
+  .contact-form input, .contact-form textarea {
+    width:100%; border:none; border-radius:10px; padding:12px 14px; font-size:14.5px;
+    background:rgba(255,255,255,.6); font-family:inherit;
+  }
+  .contact-form textarea { min-height:110px; resize:vertical; }
+  .contact-form button { border:none; cursor:pointer; padding:11px 18px; border-radius:10px; background:#6c5ce7; color:#fff; font-size:15px; transition:.3s; }
+  .contact-form button:hover { background:#5748c9; }
+
+  footer { text-align:center; padding:26px; margin-top:46px; font-size:14px; }
+  @media (max-width:640px) {
+    .nav-links a { margin-left:0; margin-right:12px; font-size:14px; }
+    .hero h1 { font-size:28px; }
+    .section-title { font-size:22px; }
+  }
+</style>
 </head>
 <body>
-    <nav>
-        <div class="nav-wrap">
-            <div class="logo">趣味教学学习小站</div>
-            <div class="nav-links">
-                <a href="#home">首页</a>
-                <a href="#resource">学习资源</a>
-                <a href="#works">作品展示</a>
-                <a href="#checkin">学习打卡</a>
-                <a href="#about">关于本站</a>
-            </div>
-        </div>
-    </nav>
 
-    <div class="container">
-        <section id="home" class="hero">
-            <h1>欢迎来到趣味教学学习小站</h1>
-            <p>这里是面向师范生搭建的轻量化学习分享站点，汇集课程笔记、备课素材、数字教学作品，希望把枯燥的知识变得生动有趣。</p>
-            <div class="tip-box">
-                💡 本站是教育技术学课程实践项目，使用原生 HTML + CSS 开发，托管于 GitHub Pages。
-            </div>
-        </section>
+<nav>
+  <div class="nav-wrap">
+    <div class="logo">教学学习小站</div>
+    <div class="nav-links">
+      <a href="#home">首页</a>
+      <a href="#resource">资源中心</a>
+      <a href="#cases">素材案例</a>
+      <a href="#methods">教学方法</a>
+      <a href="#works">网页作品</a>
+      <a href="#roadmap">学习路线</a>
+      <a href="#faq">常见问题</a>
+      <a href="#about">关于本站</a>
+    </div>
+  </div>
+</nav>
 
-        <section id="resource">
-            <h2 class="section-title">📚 学习资源</h2>
-            <div class="card-grid">
-                <div class="card">
-                    <h3>课件素材</h3>
-                    <p>PPT模板、教学配图、板书设计参考、教学设计案例，适合师范生备课、试讲使用。</p>
-                    <a class="btn" href="#">查看素材</a>
-                </div>
-                <div class="card">
-                    <h3>课程笔记</h3>
-                    <p>教育学原理、教育技术、计算机基础等专业课整理笔记，重点标记，方便考前复习。</p>
-                    <a class="btn" href="#">查看笔记</a>
-                </div>
-                <div class="card">
-                    <h3>简易学习工具</h3>
-                    <p>文本排版工具、思维导图模板、课堂小练习，辅助日常自主学习。</p>
-                    <a class="btn" href="#">打开工具</a>
-                </div>
-                <div class="card">
-                    <h3>微课参考案例</h3>
-                    <p>优秀微课视频、AIGC教学短片、课堂活动设计，给课程作业提供灵感。</p>
-                    <a class="btn" href="#">浏览案例</a>
-                </div>
-            </div>
-        </section>
+<div class="container">
 
-        <section id="works">
-            <h2 class="section-title">🎬 我的作品展示</h2>
-            <div class="card-grid">
-                <div class="work-card">
-                    <h3>AIGC教学短视频</h3>
-                    <p>利用AI生成教学短片，将知识点可视化，适合课堂导入、课前预习。</p>
-                    <a class="btn" href="#">查看视频</a>
-                </div>
-                <div class="work-card">
-                    <h3>教学PPT设计</h3>
-                    <p>简约教学风PPT，搭配动画、交互，适合公开课、小组汇报展示。</p>
-                    <a class="btn" href="#">查看PPT</a>
-                </div>
-                <div class="work-card">
-                    <h3>学习智能体</h3>
-                    <p>古文学习助手、知识点问答机器人，随时答疑，辅助自主学习。</p>
-                    <a class="btn" href="#">体验智能体</a>
-                </div>
-                <div class="work-card">
-                    <h3>网页课程作品</h3>
-                    <p>各类课程静态网页、学习专题网站，练习前端与数字化教学结合。</p>
-                    <a class="btn" href="#">查看网页</a>
-                </div>
-            </div>
-        </section>
+  <!-- ===== 首页 ===== -->
+  <section id="home" class="hero">
+    <h1>欢迎来到教学学习小站</h1>
+    <p>面向师范生搭建的轻量化学习分享站点：汇集备课素材、课程笔记、教学方法、微课案例与网页作品，把零散的学习成果整理成可以随时复用的资源库。</p>
+    <div class="stats">
+      <div class="stat"><b>8</b><span>类备课资源</span></div>
+      <div class="stat"><b>20+</b><span>可复用案例</span></div>
+      <div class="stat"><b>9</b><span>数字作品</span></div>
+      <div class="stat"><b>3</b><span>条学习路线</span></div>
+    </div>
+    <div class="tip-box">
+      💡 本站为教育技术学课程实践项目，使用原生 HTML + CSS + 少量 JavaScript 开发，托管于 GitHub Pages。
+    </div>
+  </section>
 
-        <section id="checkin" class="checkin">
-            <h2 class="section-title">📝 学习打卡</h2>
-            <p>坚持每日学习，积累一点点进步。你可以在这里记录学习计划：</p>
-            <br>
-            <ul style="padding-left:22px;">
-                <li>✅ 专业课知识点复盘</li>
-                <li>✅ 练习课件制作、视频剪辑</li>
-                <li>✅ 阅读教育相关书籍论文</li>
-                <li>✅ 打磨试讲说课，锻炼师范技能</li>
-                <li>✅ 学习前端、数字化资源开发技能</li>
-            </ul>
-            <div class="tip-box">
-                目标：持续积累数字化教学能力，努力成为一名会技术、懂教学的信息科技教师。
-            </div>
-        </section>
+  <!-- ===== 资源中心 ===== -->
+  <section id="resource">
+    <h2 class="section-title">📚 资源中心</h2>
+    <p class="section-sub">按"备课时真正会用到的东西"分类，每一类都给出可直接取用的模板与示例。</p>
+    <div class="card-grid">
+      <div class="card">
+        <h3>课件模板</h3>
+        <p>封面页、目录页、过渡扉页、内容页、总结页五套版式；配色统一，字体只用两种，替换文字即可上课。</p>
+        <span class="badge">PPT</span><span class="badge">师范通用</span><span class="badge">入门级</span>
+        <br><a class="btn" href="#cases">看模板案例</a>
+      </div>
+      <div class="card">
+        <h3>教学配图素材</h3>
+        <p>知识点示意图、思维导图底图、课堂场景插画，统一 16:9，适合放进课件或微课画面。</p>
+        <span class="badge">图片</span><span class="badge">16:9</span><span class="badge">免抠</span>
+        <br><a class="btn" href="#cases">看素材案例</a>
+      </div>
+      <div class="card">
+        <h3>板书设计参考</h3>
+        <p>主板书 + 副板书分区布局，图文结合、书写路线清晰的板书草图，附设计思路说明。</p>
+        <span class="badge">板书</span><span class="badge">试讲必备</span>
+        <br><a class="btn" href="#cases">看板书案例</a>
+      </div>
+      <div class="card">
+        <h3>教学设计案例</h3>
+        <p>含教学目标、学情分析、教学环节、师生互动设计、板书与作业，按师范标准格式整理。</p>
+        <span class="badge">教案</span><span class="badge">完整流程</span>
+        <br><a class="btn" href="#cases">看设计案例</a>
+      </div>
+      <div class="card">
+        <h3>微课脚本模板</h3>
+        <p>分镜表格式：画面序号 / 画面内容 / 旁白台词 / 时长，卡准 3—5 分钟微课节奏。</p>
+        <span class="badge">微课</span><span class="badge">分镜表</span><span class="badge">带时长</span>
+        <br><a class="btn" href="#cases">看脚本案例</a>
+      </div>
+      <div class="card">
+        <h3>试题与课堂练习</h3>
+        <p>选择、填空、简答、动手任务四类题型，附参考答案与易错点提示，可直接改造成随堂小测。</p>
+        <span class="badge">习题</span><span class="badge">附答案</span>
+        <br><a class="btn" href="#cases">看练习案例</a>
+      </div>
+      <div class="card">
+        <h3>课程学习笔记</h3>
+        <p>教育学原理、教育技术、计算机基础等专业课整理笔记，重点标记、知识成块，方便考前快速复习。</p>
+        <span class="badge">笔记</span><span class="badge">知识点梳理</span>
+        <br><a class="btn" href="#roadmap">看复习路线</a>
+      </div>
+      <div class="card">
+        <h3>AI 教学工具</h3>
+        <p>用 AI 辅助备课、写脚本、生成配图、搭建学习智能体；附使用提示与注意事项，工具为辅助，设计仍靠自己。</p>
+        <span class="badge">AIGC</span><span class="badge">智能体</span><span class="badge">提效</span>
+        <br><a class="btn" href="#cases">看工具案例</a>
+      </div>
+    </div>
+  </section>
 
-        <section id="about" class="about">
-            <h2 class="section-title">💡 关于本站</h2>
-            <p>本网站是教育技术学专业课程实践作品，没有使用复杂框架，只用原生 HTML 和 CSS 搭建，部署在 GitHub Pages。</p>
-            <br>
-            <p>站点定位是学习和教学资源分享平台。后续我会持续上传新的微课、课件、学习笔记和数字作品，不断丰富内容。</p>
-            <br>
-            <p>如果你有想要学习的内容、或者对网站有改进建议，欢迎反馈。我会继续优化页面样式、增加更多实用小功能。</p>
-        </section>
+  <!-- ===== 素材案例库 ===== -->
+  <section id="cases">
+    <h2 class="section-title">🗂️ 素材案例库</h2>
+    <p class="section-sub">每条案例写清楚了类型、适用课程、使用要点，方便按需取用。点击下方标签可以筛选。</p>
+    <div class="filter-bar" id="filterBar">
+      <button class="active" data-tag="all">全部</button>
+      <button data-tag="课件">课件</button>
+      <button data-tag="素材">素材</button>
+      <button data-tag="教案">教案</button>
+      <button data-tag="板书">板书</button>
+      <button data-tag="微课">微课</button>
+      <button data-tag="习题">习题</button>
+      <button data-tag="案例">课堂案例</button>
+      <button data-tag="工具">AI 工具</button>
     </div>
 
-    <footer>
-        <p>© 2026 教学学习小站 | 教育技术课程实践项目</p>
-    </footer>
+    <div class="case-list" id="caseList">
+      <div class="case-item" data-tag="课件">
+        <h4>案例一 · 三段式课件结构</h4>
+        <div class="meta">类型：课件模板｜适用：任意学科新授课</div>
+        <p>整份课件只做三段：情境导入 3 页、新知讲解 8 页、总结练考 4 页。每段开头插一张过渡扉页，学生一眼就知道要换环节，讲课时节奏不会乱。</p>
+        <span class="badge main">推荐</span><span class="badge">易上手</span>
+      </div>
+      <div class="case-item" data-tag="课件">
+        <h4>案例二 · 动画只做一次</h4>
+        <div class="meta">类型：课件技巧｜适用：公开课、汇报</div>
+        <p>全篇只在一个"关键知识点出现"的位置使用一次动画，其余页面全部静态。动画多了会分散注意力，一次"重点亮相"反而更能抓住课堂。</p>
+        <span class="badge">注意力管理</span>
+      </div>
+      <div class="case-item" data-tag="课件">
+        <h4>案例三 · 一页只讲一个点</h4>
+        <div class="meta">类型：课件排版｜适用：知识点讲解页</div>
+        <p>一张幻灯片只承载一个核心结论，最多配一张示意图和两三个关键词。内容堆到一页，学生只顾着抄笔记，听不到老师怎么讲。</p>
+        <span class="badge">信息拆分</span>
+      </div>
+      <div class="case-item" data-tag="素材">
+        <h4>案例四 · 知识点示意图配色</h4>
+        <div class="meta">类型：图片素材｜适用：理科概念讲解</div>
+        <p>一张图最多三种颜色：主色（结论）、辅色（条件）、灰色（背景）。避免彩虹配色，学生视线会被颜色带跑，记不住重点。</p>
+        <span class="badge">配色</span><span class="badge">信息层级</span>
+      </div>
+      <div class="case-item" data-tag="素材">
+        <h4>案例五 · 素材来源页</h4>
+        <div class="meta">类型：版权规范｜适用：所有作品的最后一页</div>
+        <p>课件、视频、网页结尾统一加一页"素材来源"：图片、音乐、视频的出处与授权方式。既是学术规范，也能避免课堂展示时的版权争议。</p>
+        <span class="badge main">建议固定</span>
+      </div>
+      <div class="case-item" data-tag="素材">
+        <h4>案例六 · 图标与配图统一风格</h4>
+        <div class="meta">类型：图片素材｜适用：整套课件/网页</div>
+        <p>同一套作品里，图标要么全用扁平风，要么全用线稿风；不要实拍照片、卡通插画、手绘涂鸦混着放，风格杂会显得页面不专业。</p>
+        <span class="badge">视觉统一</span>
+      </div>
+      <div class="case-item" data-tag="教案">
+        <h4>案例七 · 教学目标用可观察动词</h4>
+        <div class="meta">类型：教案写作｜适用：教学设计作业</div>
+        <p>不要写"了解""体会"，改写"能说出""能举例""能列表比较"。目标写完自己反问一句：怎么判断学生做到了？答不上来就是目标太虚。</p>
+        <span class="badge">师范技能</span><span class="badge">高频扣分点</span>
+      </div>
+      <div class="case-item" data-tag="教案">
+        <h4>案例八 · 学情分析写三段</h4>
+        <div class="meta">类型：教案写作｜适用：试讲、面试</div>
+        <p>一段写已有知识基础，一段写认知特点与易错点，一段写应对策略。三段加起来两百字左右，比写一大段空话有用得多。</p>
+        <span class="badge">结构化</span>
+      </div>
+      <div class="case-item" data-tag="教案">
+        <h4>案例九 · 环节之间写过渡语</h4>
+        <div class="meta">类型：教案写作｜适用：试讲、小组汇报</div>
+        <p>每个教学环节之间补一句过渡："刚才我们认识了概念，接下来看看它在生活里怎么用。"过渡语写进教案，上台就不会出现冷场和跳转生硬。</p>
+        <span class="badge">课堂语言</span>
+      </div>
+      <div class="case-item" data-tag="板书">
+        <h4>案例十 · 主副板书分区</h4>
+        <div class="meta">类型：板书设计｜适用：黑板授课</div>
+        <p>黑板左侧 2/3 作主板书（课题、知识结构，整节课保留），右侧 1/3 作副板书（当堂演算、临时例子，讲完可擦）。书写路线自上而下、自左而右，避免来回跳。</p>
+        <span class="badge">版式</span><span class="badge">试讲加分</span>
+      </div>
+      <div class="case-item" data-tag="板书">
+        <h4>案例十一 · 板书用关键词不用长句</h4>
+        <div class="meta">类型：板书设计｜适用：所有学科</div>
+        <p>黑板上写的是结构和关键词，完整解释交给口头讲。逐句往黑板上抄，既耽误时间，也让学生分不清该看黑板还是听老师。</p>
+        <span class="badge">书写节奏</span>
+      </div>
+      <div class="case-item" data-tag="微课">
+        <h4>案例十二 · 微课分镜表</h4>
+        <div class="meta">类型：微课制作｜适用：3—5 分钟微课</div>
+        <p>四列表格：画面序号、画面内容、旁白台词、时长（秒）。先填旁白再配画面，写完通读一遍，总时长超过 300 秒就删例子、留主干。</p>
+        <span class="badge main">模板可套</span><span class="badge">带时长控制</span>
+      </div>
+      <div class="case-item" data-tag="微课">
+        <h4>案例十三 · 微课画面别放整段文字</h4>
+        <div class="meta">类型：微课制作｜适用：讲解类短视频</div>
+        <p>画面只放关键词和图示，完整句子交给旁白说。屏幕上文字一多，观众就开始读字而不是听课，注意力直接跑掉。</p>
+        <span class="badge">画面设计</span>
+      </div>
+      <div class="case-item" data-tag="微课">
+        <h4>案例十四 · 开头十五秒说清主题</h4>
+        <div class="meta">类型：微课制作｜适用：知识讲解短片</div>
+        <p>前 15 秒内交代"这节课解决什么问题、看完能学会什么"。片头铺垫太长，观众还没听到重点就划走了。</p>
+        <span class="badge">黄金开头</span>
+      </div>
+      <div class="case-item" data-tag="习题">
+        <h4>案例十五 · 随堂小测三题原则</h4>
+        <div class="meta">类型：课堂练习｜适用：新课巩固</div>
+        <p>一题检测概念（会不会），一题变式（会不会迁移），一题动手（会不会用）。三题控制在三分钟内，当场对答案，错误率超过一半就回去重讲。</p>
+        <span class="badge">即时反馈</span>
+      </div>
+      <div class="case-item" data-tag="习题">
+        <h4>案例十六 · 作业分三层布置</h4>
+        <div class="meta">类型：作业设计｜适用：课后作业</div>
+        <p>基础层：人人要做的巩固题；提高层：需要想一想的变式题；拓展层：可选的动手或查阅任务。分层布置兼顾不同水平的学生。</p>
+        <span class="badge">分层教学</span>
+      </div>
+      <div class="case-item" data-tag="案例">
+        <h4>案例十七 · 课堂互动两分钟设计</h4>
+        <div class="meta">类型：课堂活动｜适用：小组汇报、公开课</div>
+        <p>给同桌两人一个具体任务："用一句话向对方解释这个概念，对方复述一遍。"限定两分钟，比"大家讨论一下"有效得多。</p>
+        <span class="badge">互动设计</span><span class="badge">限时</span>
+      </div>
+      <div class="case-item" data-tag="案例">
+        <h4>案例十八 · 结合本地场景导入</h4>
+        <div class="meta">类型：教学情境｜适用：导入环节</div>
+        <p>把知识点挂到学生熟悉的生活场景上（本校校园、当地风物、常见现象），导入会立刻有代入感，比直接念定义强很多。</p>
+        <span class="badge">情境化</span>
+      </div>
+      <div class="case-item" data-tag="案例">
+        <h4>案例十九 · 提问先停顿三秒</h4>
+        <div class="meta">类型：课堂提问｜适用：所有课堂环节</div>
+        <p>问题抛出后别急着点名，停顿三秒给思考时间；先请愿意说的同学回答，再追问其他同学补充。等待本身就是在训练学生动脑。</p>
+        <span class="badge">提问技巧</span>
+      </div>
+      <div class="case-item" data-tag="工具">
+        <h4>案例二十 · AI 辅助写微课脚本</h4>
+        <div class="meta">类型：AI 工具｜适用：备课、脚本初稿</div>
+        <p>把知识点、时长、目标听众告诉 AI，先出一版脚本初稿，再自己改例子、改口语化表达。AI 给框架，教师负责判断和落地。</p>
+        <span class="badge">AIGC</span><span class="badge">初稿提效</span>
+      </div>
+      <div class="case-item" data-tag="工具">
+        <h4>案例二十一 · 扣子智能体答疑</h4>
+        <div class="meta">类型：AI 工具｜适用：课后答疑、自主学习</div>
+        <p>在扣子上搭建一个学科答疑智能体，把知识点和常见问题喂进去，学生课后可以随时提问。注意标注：智能体答案需与教材核对。</p>
+        <span class="badge">智能体</span><span class="badge">课后延伸</span>
+      </div>
+      <div class="case-item" data-tag="工具">
+        <h4>案例二十二 · AI 生成配图再人工调整</h4>
+        <div class="meta">类型：AI 工具｜适用：课件、网页配图</div>
+        <p>用 AI 生成示意图初稿，再按课程配色统一调整，必要时手动改文字标注。直接照搬生成图，常会出现文字错、风格不统一的问题。</p>
+        <span class="badge">配图流程</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 教学方法小课堂 ===== -->
+  <section id="methods">
+    <h2 class="section-title">🧠 教学方法小课堂</h2>
+    <p class="section-sub">备课和试讲时用得上的基础方法，按"备课—上课—反馈"三个阶段整理。</p>
+    <div class="method-grid">
+      <div class="method-card">
+        <h4>一、备课阶段</h4>
+        <ul>
+          <li>先读课标与教材，明确这节课在单元里的位置</li>
+          <li>写清目标：知识、能力、态度三类分开列</li>
+          <li>预判易错点，提前准备纠正方式</li>
+          <li>准备一份板书草图和一份备用练习</li>
+        </ul>
+      </div>
+      <div class="method-card">
+        <h4>二、上课阶段</h4>
+        <ul>
+          <li>导入从生活情境或问题出发，避免直接念定义</li>
+          <li>讲解拆成小环节，每个环节配一次互动</li>
+          <li>多用提问和追问，少用整段独白</li>
+          <li>节奏留缓冲，讲完一个点稍作停顿再往下走</li>
+        </ul>
+      </div>
+      <div class="method-card">
+        <h4>三、反馈阶段</h4>
+        <ul>
+          <li>随堂小测检测当堂掌握情况</li>
+          <li>作业分层布置，错题及时反馈</li>
+          <li>课后回听录音，检查语速和口头禅</li>
+          <li>记录这次讲得不顺的地方，下次调整</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tip-box">
+      📌 常用原则：直观性、启发性、循序渐进、因材施教。方法不用贪多，先把一节课上完整、上清楚，再逐步加花样。
+    </div>
+  </section>
+
+  <!-- ===== 网页作品 ===== -->
+  <section id="works">
+    <h2 class="section-title">🎬 网页与数字作品</h2>
+    <p class="section-sub">课程作业沉淀下来的网页与数字作品，每个都标注了用到的主要技术点，方便照着复刻。</p>
+    <div class="card-grid">
+      <div class="work-card">
+        <h3>个人学习主页</h3>
+        <p>单页个人介绍：封面、简介、技能标签、作品入口。练手首选，结构简单但信息完整。</p>
+        <span class="badge">HTML</span><span class="badge">CSS Flex</span><span class="badge">入门</span>
+      </div>
+      <div class="work-card">
+        <h3>课程专题网站</h3>
+        <p>把一门课的资料做成多区块专题页：目录、章节卡片、资源下载区、页脚信息。</p>
+        <span class="badge">锚点导航</span><span class="badge">Grid 布局</span><span class="badge">响应式</span>
+      </div>
+      <div class="work-card">
+        <h3>古诗词学习页</h3>
+        <p>诗词原文 + 注释 + 译文对照排版，配作者小传与背诵提示，风格偏古典留白。</p>
+        <span class="badge">排版</span><span class="badge">字体层次</span><span class="badge">语文方向</span>
+      </div>
+      <div class="work-card">
+        <h3>教学设计展示页</h3>
+        <p>把教案做成可翻阅的网页：教学环节用时间轴串起来，每个环节展开写设计意图。</p>
+        <span class="badge">时间轴</span><span class="badge">CSS 伪元素</span><span class="badge">师范作业</span>
+      </div>
+      <div class="work-card">
+        <h3>校园文化推文页</h3>
+        <p>活动推文长页：头图、小标题、图文混排、时间地点信息卡，控制在小标题不超过三个。</p>
+        <span class="badge">长页排版</span><span class="badge">信息卡</span><span class="badge">宣传场景</span>
+      </div>
+      <div class="work-card">
+        <h3>学习小工具集</h3>
+        <p>纯前端小工具：字数统计、番茄计时、随机点名、知识点抽背，全部离线可用。</p>
+        <span class="badge">JavaScript</span><span class="badge">本地存储</span><span class="badge">实用</span>
+      </div>
+      <div class="work-card">
+        <h3>微课作品展示墙</h3>
+        <p>网格排布的视频卡片：封面、标题、时长、知识点标签，点开看简介与制作说明。</p>
+        <span class="badge">卡片网格</span><span class="badge">标签分类</span><span class="badge">作品集</span>
+      </div>
+      <div class="work-card">
+        <h3>在线知识问答页</h3>
+        <p>把练习题做成网页问答：选择、即时反馈、对错统计，可扩展成复习自测工具。</p>
+        <span class="badge">JS 交互</span><span class="badge">状态记录</span><span class="badge">自测</span>
+      </div>
+      <div class="work-card">
+        <h3>资源导航单页</h3>
+        <p>把常用工具、素材站、学习资料按类别做成导航卡片，附推荐理由和使用提示。</p>
+        <span class="badge">导航</span><span class="badge">链接整理</span><span class="badge">轻量</span>
+      </div>
+    </div>
+    <div class="tip-box">
+      🌱 每个作品都遵循同一套规范：单文件、无框架、手机能正常显示、结尾注明素材来源。做完一个就往这里加一条。
+    </div>
+  </section>
+
+  <!-- ===== 学习路线 ===== -->
+  <section id="roadmap" class="panel">
+    <h2 class="section-title">🗺️ 学习路线图</h2>
+    <p class="section-sub">按学期阶段推进，每条路线都拆成了可落地的小任务。</p>
+    <div class="timeline">
+      <div class="tl-item">
+        <h4>阶段一 · 打基础（大一上）</h4>
+        <p>熟悉专业课概念；练一份规范课件；学会用剪映做一条短视频；写出完整的一页教案；认识 HTML 基本标签。</p>
+      </div>
+      <div class="tl-item">
+        <h4>阶段二 · 练作品（大一下）</h4>
+        <p>独立完成一节微课；做一个静态网页小作品；尝试搭一个学科答疑智能体；参加一次试讲或小组汇报。</p>
+      </div>
+      <div class="tl-item">
+        <h4>阶段三 · 成体系（大二及以后）</h4>
+        <p>把零散作品整理成作品集；打磨教学设计与板书；研究一门学科的信息技术融合；确定未来方向并准备对应材料。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 学习打卡 ===== -->
+  <section id="checkin" class="checkin">
+    <h2 class="section-title">📝 学习打卡清单</h2>
+    <p>坚持每天推进一点，把"会技术"和"懂教学"两条线一起养起来：</p>
+    <ul>
+      <li>✅ 专业课知识点复盘，做成一句话摘要</li>
+      <li>✅ 课件动手改一页，练版式与配色</li>
+      <li>✅ 微课剪辑十五分钟，练镜头与节奏</li>
+      <li>✅ 读一篇教育类文章，记下一个能用的方法</li>
+      <li>✅ 试讲或说课练习一次，录音回听找问题</li>
+      <li>✅ 写一段前端代码，页面小改动也算</li>
+      <li>✅ 整理当天的素材，归到对应分类里</li>
+      <li>✅ 给本周作品补一份素材来源说明</li>
+    </ul>
+    <div class="tip-box">
+      目标：把零散作业沉淀成可复用的资源库，一步步长成会技术、懂教学的信息科技教师。
+    </div>
+  </section>
+
+  <!-- ===== 常见问题 ===== -->
+  <section id="faq" class="panel">
+    <h2 class="section-title">❓ 常见问题</h2>
+    <div class="faq-item">
+      <div class="faq-q">这些素材和案例可以直接用在作业里吗？<span class="arrow">▼</span></div>
+      <div class="faq-a"><p>模板、结构和思路可以直接取用，但例子、数据要换成自己课程对应的内容；引用了图片、音乐等素材时，记得在作品末尾标注来源。</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">不会编程，能做出这里的网页作品吗？<span class="arrow">▼</span></div>
+      <div class="faq-a"><p>入门作品用的都是原生 HTML、CSS 和少量 JavaScript，照着卡片上的技术点一步步改即可；先从个人主页这种单页作品开始，做完一个再做下一个。</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">AI 生成的内容可以直接交作业吗？<span class="arrow">▼</span></div>
+      <div class="faq-a"><p>建议只把 AI 当作初稿和参考工具：脚本、配图、提纲先让 AI 出一版，再自己修改、核对知识准确性和口语表达。涉及观点、设计意图和课堂落地，需要自己把关。</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">网站后续还会更新吗？<span class="arrow">▼</span></div>
+      <div class="faq-a"><p>会的。每完成一个课程作品、整理出一份新案例，就往对应板块补充；更新顺序一般是先加案例，再补作品和使用说明。</p></div>
+    </div>
+  </section>
+
+  <!-- ===== 关于本站 ===== -->
+  <section id="about" class="about">
+    <h2 class="section-title">💡 关于本站</h2>
+    <p>本网站是教育技术学专业课程实践作品，没有使用复杂框架，只用原生 HTML + CSS + 少量 JavaScript 搭建，部署在 GitHub Pages。</p>
+    <br>
+    <p>站点定位是个人学习与教学资源库：课件模板、素材案例、教学方法、微课脚本、网页作品都在这里归档，随课程推进持续更新。</p>
+    <br>
+    <p>使用说明：资源可以自由取用改造，引用时请标注来源；如果发现错漏，或者有想看的内容，欢迎在下方留言，我会慢慢补全。</p>
+    <div class="contact-form">
+      <input type="text" placeholder="你的称呼（选填）">
+      <textarea placeholder="想反馈的问题、想看的内容……"></textarea>
+      <button type="button">提交留言（本地演示）</button>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p>© 2026 教学学习小站 | 教育技术课程实践项目</p>
+</footer>
+
+<script>
+  // 素材案例库标签筛选
+  var bar = document.getElementById('filterBar');
+  var items = document.querySelectorAll('#caseList .case-item');
+  bar.addEventListener('click', function (e) {
+    var btn = e.target.closest('button');
+    if (!btn) return;
+    var tag = btn.getAttribute('data-tag');
+    bar.querySelectorAll('button').forEach(function (b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    items.forEach(function (it) {
+      var ok = (tag === 'all' || it.getAttribute('data-tag') === tag);
+      it.style.display = ok ? 'block' : 'none';
+    });
+  });
+
+  // FAQ 折叠展开
+  document.querySelectorAll('.faq-item').forEach(function (item) {
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function () {
+      var open = item.classList.toggle('open');
+      a.style.maxHeight = open ? a.scrollHeight + 'px' : '0';
+    });
+  });
+</script>
 </body>
 </html>
