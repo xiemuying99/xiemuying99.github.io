@@ -18,271 +18,225 @@
             background: linear-gradient(135deg, #74b9ff, #a29bfe);
             min-height: 100vh;
             color: #2d3436;
+            line-height: 1.7;
         }
         nav {
-            background: rgba(255,255,255,0.25);
+            background: rgba(255, 255, 255, 0.25);
+            padding: 1rem 5%;
             backdrop-filter: blur(8px);
-            padding: 16px;
-            text-align: center;
             position: sticky;
             top: 0;
             z-index: 99;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
         }
-        nav a {
+        .nav-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+        .nav-links a {
             color: #2d3436;
             text-decoration: none;
-            margin: 0 14px;
-            font-weight: bold;
-            font-size: 17px;
+            margin-left: 24px;
+            transition: all 0.3s;
         }
-        nav a:hover {
-            color: #0984e3;
+        .nav-links a:hover {
+            color: #6c5ce7;
+            text-decoration: underline;
         }
         .container {
-            max-width: 1100px;
+            max-width: 1200px;
             margin: 0 auto;
-            padding: 25px;
+            padding: 40px 5%;
         }
-        header {
+        .hero {
             text-align: center;
-            padding: 40px 0;
-            color: #fff;
+            padding: 70px 20px;
         }
-        header h1 {
-            font-size: 2.6rem;
-            margin-bottom: 12px;
+        .hero h1 {
+            font-size: 40px;
+            margin-bottom: 18px;
         }
-        header p {
-            font-size: 18px;
-            opacity: 0.95;
+        .hero p {
+            font-size: 19px;
+            max-width: 750px;
+            margin: 0 auto;
         }
-        .card-wrap {
+        .section-title {
+            font-size: 26px;
+            margin: 50px 0 22px;
+        }
+        .card-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 22px;
-            margin: 35px 0;
         }
         .card {
-            background: #ffffff;
+            background: rgba(255,255,255,0.35);
             padding: 26px;
-            border-radius: 18px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.12);
-            transition: 0.3s;
+            border-radius: 16px;
+            backdrop-filter: blur(6px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
         .card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+            transform: translateY(-6px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
         }
         .card h3 {
             margin-bottom: 12px;
-            color: #6c5ce7;
-            font-size: 20px;
         }
-        .section-title {
-            text-align: center;
-            font-size: 24px;
-            margin: 45px 0 20px;
-            color: white;
+        .work-card {
+            background: rgba(255,255,255,0.32);
+            padding: 24px;
+            border-radius: 16px;
+            backdrop-filter: blur(6px);
+            transition: 0.3s;
         }
-        .quiz-box {
-            background: #fff;
-            border-radius: 18px;
-            padding: 30px;
+        .work-card:hover {
+            transform: translateY(-4px);
+        }
+        .about, .checkin {
+            background: rgba(255,255,255,0.28);
+            padding: 32px;
+            border-radius: 16px;
+            margin-top: 32px;
+        }
+        .tip-box {
+            background: rgba(255, 255, 255, 0.45);
+            padding: 18px;
+            border-left: 5px solid #0984e3;
+            border-radius: 10px;
             margin: 20px 0;
         }
-        .quiz-box h4 {
-            font-size: 19px;
-            margin-bottom: 15px;
-        }
-        .ans-btn {
-            padding: 11px 20px;
-            margin: 7px;
-            border: none;
-            border-radius: 10px;
-            background: #0984e3;
-            color: white;
-            font-size:16px;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .ans-btn:hover {
-            background: #0769b5;
-        }
-        .right {
-            background: #00b894 !important;
-        }
-        .wrong {
-            background: #e17055 !important;
-        }
-        .tip {
-            margin-top:18px;
-            font-weight: bold;
-            font-size:18px;
-        }
-        .msg-box {
-            background: #fff;
-            border-radius:18px;
-            padding:30px;
-            margin-top:30px;
-        }
-        textarea {
-            width:100%;
-            padding:14px;
-            border:1px solid #ddd;
-            border-radius:10px;
-            margin:12px 0;
-            font-size:16px;
-        }
-        #sendBtn {
-            padding:10px 22px;
-            border:none;
-            background:#6c5ce7;
-            color:white;
-            border-radius:10px;
-            cursor:pointer;
-            font-size:16px;
-        }
-        #msgList {
-            margin-top:18px;
-        }
-        .msg-item {
-            padding:10px;
-            background:#f1f2f6;
-            border-radius:8px;
-            margin:8px 0;
-        }
-        #backTop {
-            position: fixed;
-            bottom:25px;
-            right:25px;
-            width:45px;
-            height:45px;
-            border-radius:50%;
-            background:#fff;
-            color:#6c5ce7;
-            border:none;
-            font-weight:bold;
-            cursor:pointer;
-            box-shadow:0 3px 10px #00000022;
-        }
         footer {
-            text-align:center;
-            padding:30px;
-            color:white;
-            margin-top:40px;
+            text-align: center;
+            padding: 24px;
+            margin-top: 50px;
+            font-size: 14px;
+        }
+        .btn {
+            display: inline-block;
+            margin-top:12px;
+            padding: 8px 16px;
+            background: #74b9ff;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+        .btn:hover {
+            background: #0984e3;
         }
     </style>
 </head>
 <body>
     <nav>
-        <a href=" ">首页</a >
-        <a href="#skill">学习技巧</a >
-        <a href="#quiz">随堂测试</a >
-        <a href="#message">留言区</a >
+        <div class="nav-wrap">
+            <div class="logo">趣味教学学习小站</div>
+            <div class="nav-links">
+                <a href="#home">首页</a>
+                <a href="#resource">学习资源</a>
+                <a href="#works">作品展示</a>
+                <a href="#checkin">学习打卡</a>
+                <a href="#about">关于本站</a>
+            </div>
+        </div>
     </nav>
-    <div class="container" id="home">
-        <header>
-            <h1>✨趣味教学学习小站✨</h1>
-            <p>寓教于乐，在互动中收获知识</p >
-        </header>
 
-        <h2 class="section-title" id="skill">📚学习知识板块</h2>
-        <div class="card-wrap">
-            <div class="card">
-                <h3>⏰间隔复习法</h3>
-                <p>学完当天复习一次，第2天、第7天回顾，符合遗忘曲线，记忆更持久。</p >
+    <div class="container">
+        <section id="home" class="hero">
+            <h1>欢迎来到趣味教学学习小站</h1>
+            <p>这里是面向师范生搭建的轻量化学习分享站点，汇集课程笔记、备课素材、数字教学作品，希望把枯燥的知识变得生动有趣。</p>
+            <div class="tip-box">
+                💡 本站是教育技术学课程实践项目，使用原生 HTML + CSS 开发，托管于 GitHub Pages。
             </div>
-            <div class="card">
-                <h3>🧩费曼学习法</h3>
-                <p>把学到的内容讲给别人听，讲不清楚的地方，就是自己没掌握的知识点。</p >
-            </div>
-            <div class="card">
-                <h3>🎯目标拆解</h3>
-                <p>大目标拆成每日小任务，降低畏难情绪，完成后给自己一点小奖励。</p >
-            </div>
-            <div class="card">
-                <h3>🎧专注环境</h3>
-                <p>学习时远离短视频、消息弹窗，固定学习时段，训练专注力。</p >
-            </div>
-            <div class="card">
-                <h3>📝错题整理</h3>
-                <p>错题不是抄题，重点记录错误原因，定期回看，避免重复踩坑。</p >
-            </div>
-            <div class="card">
-                <h3>🤝合作学习</h3>
-                <p>小组互相提问讨论，交换思路，很多难题一起交流更容易想通。</p >
-            </div>
-        </div>
+        </section>
 
-        <h2 class="section-title" id="quiz">📝随堂互动测验</h2>
-        <div class="quiz-box">
-            <h4>第一题：费曼学习法核心是什么？</h4>
-            <button class="ans-btn" onclick="check1(this,'A')">A. 疯狂刷题</button>
-            <button class="ans-btn" onclick="check1(this,'B')">B. 用简单语言讲明白知识</button>
-            <button class="ans-btn" onclick="check1(this,'C')">C. 熬夜背书</button>
-            <div class="tip" id="tip1"></div>
-        </div>
-        <div class="quiz-box">
-            <h4>第二题：根据遗忘曲线，什么时候复习效果最好？</h4>
-            <button class="ans-btn" onclick="check2(this,'A')">A. 学完很久之后</button>
-            <button class="ans-btn" onclick="check2(this,'B')">B. 学习结束后及时复习</button>
-            <button class="ans-btn" onclick="check2(this,'C')">C. 考试前一晚</button>
-            <div class="tip" id="tip2"></div>
-        </div>
+        <section id="resource">
+            <h2 class="section-title">📚 学习资源</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>课件素材</h3>
+                    <p>PPT模板、教学配图、板书设计参考、教学设计案例，适合师范生备课、试讲使用。</p>
+                    <a class="btn" href="#">查看素材</a>
+                </div>
+                <div class="card">
+                    <h3>课程笔记</h3>
+                    <p>教育学原理、教育技术、计算机基础等专业课整理笔记，重点标记，方便考前复习。</p>
+                    <a class="btn" href="#">查看笔记</a>
+                </div>
+                <div class="card">
+                    <h3>简易学习工具</h3>
+                    <p>文本排版工具、思维导图模板、课堂小练习，辅助日常自主学习。</p>
+                    <a class="btn" href="#">打开工具</a>
+                </div>
+                <div class="card">
+                    <h3>微课参考案例</h3>
+                    <p>优秀微课视频、AIGC教学短片、课堂活动设计，给课程作业提供灵感。</p>
+                    <a class="btn" href="#">浏览案例</a>
+                </div>
+            </div>
+        </section>
 
-        <h2 class="section-title" id="message">💬留言交流区</h2>
-        <div class="msg-box">
-            <p>写下你的学习困惑或者心得：</p >
-            <textarea id="msgInput" rows="4" placeholder="在这里输入..."></textarea>
-            <button id="sendBtn">提交留言</button>
-            <div id="msgList"></div>
-        </div>
+        <section id="works">
+            <h2 class="section-title">🎬 我的作品展示</h2>
+            <div class="card-grid">
+                <div class="work-card">
+                    <h3>AIGC教学短视频</h3>
+                    <p>利用AI生成教学短片，将知识点可视化，适合课堂导入、课前预习。</p>
+                    <a class="btn" href="#">查看视频</a>
+                </div>
+                <div class="work-card">
+                    <h3>教学PPT设计</h3>
+                    <p>简约教学风PPT，搭配动画、交互，适合公开课、小组汇报展示。</p>
+                    <a class="btn" href="#">查看PPT</a>
+                </div>
+                <div class="work-card">
+                    <h3>学习智能体</h3>
+                    <p>古文学习助手、知识点问答机器人，随时答疑，辅助自主学习。</p>
+                    <a class="btn" href="#">体验智能体</a>
+                </div>
+                <div class="work-card">
+                    <h3>网页课程作品</h3>
+                    <p>各类课程静态网页、学习专题网站，练习前端与数字化教学结合。</p>
+                    <a class="btn" href="#">查看网页</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="checkin" class="checkin">
+            <h2 class="section-title">📝 学习打卡</h2>
+            <p>坚持每日学习，积累一点点进步。你可以在这里记录学习计划：</p>
+            <br>
+            <ul style="padding-left:22px;">
+                <li>✅ 专业课知识点复盘</li>
+                <li>✅ 练习课件制作、视频剪辑</li>
+                <li>✅ 阅读教育相关书籍论文</li>
+                <li>✅ 打磨试讲说课，锻炼师范技能</li>
+                <li>✅ 学习前端、数字化资源开发技能</li>
+            </ul>
+            <div class="tip-box">
+                目标：持续积累数字化教学能力，努力成为一名会技术、懂教学的信息科技教师。
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <h2 class="section-title">💡 关于本站</h2>
+            <p>本网站是教育技术学专业课程实践作品，没有使用复杂框架，只用原生 HTML 和 CSS 搭建，部署在 GitHub Pages。</p>
+            <br>
+            <p>站点定位是学习和教学资源分享平台。后续我会持续上传新的微课、课件、学习笔记和数字作品，不断丰富内容。</p>
+            <br>
+            <p>如果你有想要学习的内容、或者对网站有改进建议，欢迎反馈。我会继续优化页面样式、增加更多实用小功能。</p>
+        </section>
     </div>
 
     <footer>
-        <p>趣味教学网站 | 教育技术学课程作业</p >
+        <p>© 2026 趣味教学学习小站 | 教育技术课程实践项目</p>
     </footer>
-    <button id="backTop" onclick="window.scrollTo({top:0})">↑</button>
-
-<script>
-    //第一题判断
-    function check1(btn,opt){
-        document.querySelectorAll('.quiz-box:nth-child(1) .ans-btn').forEach(b=>{
-            b.classList.remove('right','wrong');
-            b.disabled=false;
-        })
-        if(opt==='B'){
-            btn.classList.add('right');
-            document.getElementById('tip1').innerText="✅答对！费曼法核心就是输出讲解知识";
-        }else{
-            btn.classList.add('wrong');
-            document.getElementById('tip1').innerText="❌不对哦，选B试试看";
-        }
-    }
-    //第二题判断
-    function check2(btn,opt){
-        document.querySelectorAll('.quiz-box:nth-child(2) .ans-btn').forEach(b=>{
-            b.classList.remove('right','wrong');
-            b.disabled=false;
-        })
-        if(opt==='B'){
-            btn.classList.add('right');
-            document.getElementById('tip2').innerText="✅正确！及时复习对抗遗忘";
-        }else{
-            btn.classList.add('wrong');
-            document.getElementById('tip2').innerText="❌答错啦，及时复习才高效";
-        }
-    }
-    //留言功能（本地临时保存，刷新会清空）
-    document.getElementById('sendBtn').onclick = function(){
-        let content = document.getElementById('msgInput').value.trim();
-        if(!content) return alert("请输入内容");
-        let div = document.createElement('div');
-        div.className="msg-item";
-        div.innerText = content;
-        document.getElementById('msgList').appendChild(div);
-        document.getElementById('msgInput').value="";
-    }
-</script>
 </body>
 </html>
